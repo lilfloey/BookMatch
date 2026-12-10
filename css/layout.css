@@ -52,7 +52,8 @@ section {
   transition: color 0.2s, border-color 0.2s;
 }
 
-.nav-list a:hover,
+/* підсвітка при наведенні тепер керується JS (клас .nav-hover) */
+.nav-list a.nav-hover,
 .nav-list a.active {
   color: var(--color-text-main);
   border-bottom-color: var(--color-btn-primary);
@@ -167,7 +168,7 @@ section {
   gap: 1.25rem;
 }
 
-.footer-nav a:hover {
+.footer-nav a.nav-hover {
   color: var(--color-accent-gold);
 }
 

@@ -1,0 +1,158 @@
+/* Стилі для JS-функціональності (ЛР4). Використовує змінні з variables.css */
+
+/* ---------- Підсвітка меню (клас додає JS) ---------- */
+.nav-list a.nav-hover {
+  color: var(--color-text-main);
+  border-bottom-color: var(--color-btn-primary);
+}
+
+/* ---------- Валідація (JS) ---------- */
+.js-validated .error-hint {
+  display: none !important; /* замість них показуємо .js-error */
+}
+
+input.is-invalid,
+textarea.is-invalid,
+select.is-invalid {
+  border-color: var(--color-error) !important;
+  background-color: #FFF8F7;
+}
+
+input.is-invalid:focus,
+textarea.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.15);
+}
+
+.js-error {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--color-error);
+}
+
+.form-message {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-success);
+  background-color: rgba(46, 111, 64, 0.1);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* ---------- Акордеон ---------- */
+.club-faq {
+  padding: 2rem 0 0;
+}
+
+.accordion-content {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-btn-primary);
+  border-radius: var(--radius-sm);
+}
+
+.accordion-content[hidden] {
+  display: none;
+}
+
+/* ---------- Додатковий елемент у <main> ---------- */
+.js-note {
+  text-align: center;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.btn-vote.voted {
+  background-color: var(--color-btn-primary);
+  color: #FAF9F6;
+}
+
+/* ---------- Шапка: розмір не залежить від зміни шрифту (↑/↓) ---------- */
+.site-header .logo { font-size: 21.6px; }
+.site-header .nav-list a { font-size: 14px; }
+.site-header .btn { font-size: 14.4px; padding: 9px 14px; }
+
+.logo,
+.header-actions { flex-shrink: 0; }
+.main-nav { min-width: 0; }
+.nav-list { flex-wrap: wrap; row-gap: 0.25rem; }
+.header-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+/* ---------- Темна тема: шоколадно-коричнева ---------- */
+body.dark-theme {
+  --color-bg-paper: #2a1b14;        /* темний шоколад (фон сторінки) */
+  --color-bg-card: #3b2a1f;         /* молочний шоколад (картки, шапка) */
+  --color-bg-sand: #4d3626;         /* карамельно-коричневий (бейджі, таблиці) */
+  --color-text-main: #f4e9da;       /* кремовий */
+  --color-text-muted: #cdb9a3;
+  --color-dark-brown: #e9d4ae;      /* світле золото: логотип, обводка кнопок */
+  --color-btn-primary: #6d7d2f;     /* оливковий (світліший для темного фону) */
+  --color-btn-primary-hover: #839540;
+  --color-btn-secondary: #9a6a3c;   /* карамель */
+  --color-accent-gold: #d9bd8a;
+  --color-border: #5f4533;
+  --color-error: #ff9a8f;
+  --color-success: #9bd8a8;
+}
+
+/* Додатковий акцент: глибокий оливково-шоколадний Hero та футер еспресо */
+body.dark-theme .hero {
+  background-color: #3a3f20;
+  border-bottom-color: #55602c;
+}
+body.dark-theme .site-footer {
+  background-color: #1d120c;
+  color: #d9c7ae;
+}
+body.dark-theme .footer-brand p,
+body.dark-theme .footer-nav a { color: #d9c7ae; }
+body.dark-theme .footer-nav a.nav-hover { color: var(--color-accent-gold); text-decoration: underline; }
+body.dark-theme .copyright { color: rgba(217, 199, 174, 0.7); }
+
+/* поля вводу мають жорстко заданий білий фон — перекриваємо */
+body.dark-theme input[type="text"],
+body.dark-theme input[type="email"],
+body.dark-theme input[type="password"],
+body.dark-theme select,
+body.dark-theme textarea {
+  background-color: #2a1b14;
+  color: var(--color-text-main);
+}
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder { color: #a78f78; }
+
+body.dark-theme input.is-invalid,
+body.dark-theme textarea.is-invalid,
+body.dark-theme input:user-invalid,
+body.dark-theme textarea:user-invalid { background-color: #3a1f1a; }
+
+/* посилання й акценти, які були темно-оливковими, на темному фоні нечитабельні */
+body.dark-theme main a:not(.btn),
+body.dark-theme .contact-info-list a,
+body.dark-theme .link-arrow { color: #b9c96e; }
+body.dark-theme main a:not(.btn):hover,
+body.dark-theme .contact-info-list a:hover { color: #d6e38c; }
+body.dark-theme .badge-spoiler {
+  background-color: rgba(185, 201, 110, 0.18);
+  color: #c4d27a;
+}
+body.dark-theme .btn-outline:hover,
+body.dark-theme .btn-small:hover { color: #2a1b14; }
+body.dark-theme .btn-small { color: var(--color-text-main); }
+body.dark-theme .profile-avatar { background-color: #1d120c; }
+body.dark-theme .about-hero-media img,
+body.dark-theme .featured-card img { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+
+/* компактніші відступи в шапці, щоб меню + кнопка теми вміщались в один рядок */
+.site-header .header-inner { gap: 12px; }
+.site-header .logo { gap: 10px; }
+.site-header .nav-list { gap: 12px; }
+.site-header .nav-list a { white-space: nowrap; }
+.site-header .header-actions { gap: 8px; }
+
+.footer-nav a.nav-hover { text-decoration: underline; }
